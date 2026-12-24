@@ -1,67 +1,75 @@
 # Agent Harness Smoke
 
-Agent Harness Smoke is a Harbor-native diagnostic suite for exercising coding-agent workspace interaction under controlled software tasks. Each task defines a reproducible starting repository and an explicit software contract while leaving the execution route unconstrained.
+How does a coding agent find, edit and check the right part of a repository when the requested change is already clear?
 
-Version 0.2.1 includes six focused tasks, one composed scenario, reusable runtime binding for preinstalled and external Harbor agents, normalized reporting, retained reference evidence, and an active research layer.
+Agent Harness Smoke gives agents the same starting files and a concrete software requirement. Each agent chooses how to use the tools in its harness. A deterministic verifier checks the outcome. The execution trace shows how the agent got there.
 
-## Repository layout
+For example, one task asks for three retry settings to change among twenty similar entries. In two recorded runs with the same model, OpenCode made three native edits. Mini-SWE-Agent made three `sed` edits inside one shell call. Both passed. [Inspect the calls and their results](docs/contributing/first-observation.md).
 
-- `tasks/` contains the Harbor task packages and task-specific design and validation records.
-- `runtime/` contains reusable agent integration, task binding, reporting, and suite utilities.
-- `suites/` contains the focused suite and Scenario 1 suite definitions.
-- `results/` contains recorded result summaries.
-- `evidence/` contains published trajectories, receipts, verifier output, and evaluator provenance.
-- `docs/` contains usage, evaluation, reproducibility, and software provenance documentation.
-- `research/` contains the study objective, methods, task-design source index, and findings.
+## Start here
 
-## Focused tasks
+| I want to… | Start with |
+| --- | --- |
+| Inspect an existing run | [Walk through a pair of public traces](docs/contributing/first-observation.md). A browser is enough. |
+| Read the findings | [Recorded outcomes](RESULTS.md) and [Scenario 1 analysis](research/scenario-1/FINDINGS.md) |
+| Evaluate my own harness | [Add a harness](docs/reproducibility/adding_harnesses.md) and preview the tasks below. You can keep the results private. |
+| Contribute | [Choose a contribution and check its scope](CONTRIBUTING.md) |
+
+## Preview one execution
+
+From the repository root, use PowerShell and Python 3.11 or later. This command prints one planned execution. It creates output directories and makes no model calls.
+
+```powershell
+.\runtime\scripts\run-focused-suite.ps1 -PlanOnly -TaskId agent-harness-smoke/batchline-selective-retry-policies -ProfileId opencode-1.18.30
+```
+
+Expect one row for R1, OpenCode 1.18.30, attempt 1. The reference profile uses Fireworks. Running the agent requires Docker, Harbor, an appropriate runtime and provider access, and can incur charges.
+
+<details>
+<summary>Run just this example with the reference OpenCode profile</summary>
+
+Set up the [runtime and dependencies](docs/reproducibility/README.md) and make `FIREWORKS_API_KEY` available securely in your environment. Check model availability and pricing before starting. The second command below starts inference.
+
+```powershell
+.\runtime\scripts\build-opencode-runtime.ps1
+.\runtime\scripts\run-focused-suite.ps1 -TaskId agent-harness-smoke/batchline-selective-retry-policies -ProfileId opencode-1.18.30
+```
+
+After a successful collection, open `results.md` in the output directory printed by the runner. Keep generated reports and raw trials local until reviewed for sensitive data. See the [evidence and privacy guide](docs/reproducibility/evidence_and_privacy.md).
+
+</details>
+
+The [full focused suite](suites/batchline-focused/suite.toml) schedules 12 executions across two bundled profiles. The [Scenario 1 suite](suites/batchline-scenario1/suite.toml) schedules two attempts per profile. The published v0.2.1 results also include a private custom harness. [Reproduction instructions](docs/reproducibility/README.md) cover both suites and reporting.
+
+## What the tasks exercise
 
 | Family | Task | Interaction pressure | Version |
 |---|---|---|---|
-| B1 | `batchline-submitted-by` | coordinated multi-file modification | 0.1.0 |
-| R1 | `batchline-selective-retry-policies` | selective repeated editing | 0.1.0 |
-| R2 | `batchline-remove-legacy-remote-provider` | substantial contiguous deletion | 0.1.1 |
-| R3 | `batchline-quarantine-rate-limit-events` | large line-oriented inspection/filtering | 0.1.1 |
-| R4 | `batchline-extract-legacy-remote-provider` | substantial move/module split | 0.1.0 |
-| V1 | `batchline-shared-event-sequence-regression` | same-process behavioral verification | 0.1.0 |
+| B1 | [`batchline-submitted-by`](tasks/batchline-submitted-by/instruction.md) | coordinated multi-file modification | 0.1.0 |
+| R1 | [`batchline-selective-retry-policies`](tasks/batchline-selective-retry-policies/instruction.md) | selective repeated editing | 0.1.0 |
+| R2 | [`batchline-remove-legacy-remote-provider`](tasks/batchline-remove-legacy-remote-provider/instruction.md) | substantial contiguous deletion | 0.1.1 |
+| R3 | [`batchline-quarantine-rate-limit-events`](tasks/batchline-quarantine-rate-limit-events/instruction.md) | large line-oriented inspection/filtering | 0.1.1 |
+| R4 | [`batchline-extract-legacy-remote-provider`](tasks/batchline-extract-legacy-remote-provider/instruction.md) | substantial move/module split | 0.1.0 |
+| V1 | [`batchline-shared-event-sequence-regression`](tasks/batchline-shared-event-sequence-regression/instruction.md) | same-process behavioral verification | 0.1.0 |
 
-The recorded focused checkpoint contains 18 accepted executions across OpenCode 1.18.30, Mini-SWE-Agent 2.4.6, and `custom-harness` snapshot-1. See [`RESULTS.md`](RESULTS.md).
+[Scenario 1](tasks/batchline-worker-draining-event-extraction/instruction.md) combines lifecycle changes, Python and JSON Schema extraction, and constrained verification. One saved workspace was reassessed when the verifier changed. The [verifier history](docs/provenance/scenario1_verifier_history.md) documents why the outcome changed without another agent execution.
 
-## Scenario 1
+## Reading the evidence
 
-`batchline-worker-draining-event-extraction` composes coordinated lifecycle work with Python extraction, JSON-Schema extraction, and constrained verification. Two recorded executions are retained for each of the three harness configurations. Recorded Scenario 1 results use verifier revision `r3`; the collection-time evaluator is retained separately because one recorded workspace required verifier adjudication without an agent rerun.
+The v0.2.1 study includes 18 focused executions and six Scenario 1 executions. Public traces cover OpenCode 1.18.30 and Mini-SWE-Agent 2.4.6. The custom harness has recorded outcomes but no public raw traces.
 
-See [`results/batchline-scenarios/scenario1/`](results/batchline-scenarios/scenario1/) and [`docs/provenance/scenario1_verifier_history.md`](docs/provenance/scenario1_verifier_history.md).
+A pass establishes that the checked requirements were met. To identify a tool choice, inspect the call and its result. An unused tool may still have been available. The sample supports observations about individual runs. Estimating reliability requires a study designed for repeated measurements.
 
-## Research layer
-
-The study asks how coding-agent harnesses mediate realized software-engineering interaction routes: which workspace primitives are selected, how inspection and transformation are composed, where requirement retention and recovery appear, and how harness affordances are used or substituted. Correctness anchors each trajectory against a common task contract; the current evidence supports descriptive route and failure analysis rather than stable harness-wide reliability, speed, or cost rankings.
-
-See [`research/STUDY_OBJECTIVE.md`](research/STUDY_OBJECTIVE.md), [`research/METHODS.md`](research/METHODS.md), [`research/TASK_DESIGN_SOURCES.md`](research/TASK_DESIGN_SOURCES.md), and [`research/scenario-1/FINDINGS.md`](research/scenario-1/FINDINGS.md).
+- [Study objective](research/STUDY_OBJECTIVE.md) and [methods](research/METHODS.md) explain the research questions and evidence.
+- [Task design sources](research/TASK_DESIGN_SOURCES.md) link each task to its rationale and validation.
+- [Documentation index](docs/README.md) covers evaluation, runtime setup and provenance.
 
 ## Harness integration
 
-The included OpenCode and Mini-SWE profiles are reference integrations, not a closed set. The suite runner supports two extension paths:
-
-- `preinstalled`: bind an agent-agnostic task to a reusable, version-pinned runtime image through a runtime profile;
-- `external`: run any Harbor agent import path that is already available to the host Harbor process, with model configuration either supplied by the suite or owned by the agent.
-
-This allows a new agent to be integrated once and reused across the task suite without maintaining agent-specific copies of tasks. See [`docs/reproducibility/adding_harnesses.md`](docs/reproducibility/adding_harnesses.md) and [`runtime/BINDING.md`](runtime/BINDING.md).
+Use an external profile for a Harbor agent available on the host, or bind a reusable preinstalled runtime image to a task. Both approaches keep the task independent of the agent. See [runtime binding](runtime/BINDING.md).
 
 ## Release and citation
 
-The Git tag identifies the canonical source tree for a release, and the corresponding Zenodo archive provides persistent citation. Recorded executions use Harbor 0.22.0 with Docker-backed task environments. The public harness configurations use OpenCode 1.18.30 and Mini-SWE-Agent 2.4.6; recorded model inference uses GLM-5.3-Flash served through Fireworks AI.
+The recorded study used Harbor 0.22.0, Docker and GLM-5.3-Flash through Fireworks AI. For the precise source and environment, see [software attribution](docs/provenance/software_attribution.md), [v0.2.1](https://github.com/sinetrace/agent-harness-smoke/releases/tag/v0.2.1) and [citation metadata](CITATION.cff).
 
-See [`docs/provenance/software_attribution.md`](docs/provenance/software_attribution.md) for software references and [`CITATION.cff`](CITATION.cff) for citation metadata. Agent Harness Smoke v0.2.1 is archived on Zenodo under DOI [`10.5281/zenodo.22897087`](https://doi.org/10.5281/zenodo.22897087).
-
-## Quick start
-
-From a Harbor-enabled PowerShell environment:
-
-```powershell
-.\runtime\scripts\build-mini-swe-runtime.ps1
-.\runtime\scripts\build-opencode-runtime.ps1
-.\runtime\scripts\run-focused-suite.ps1 -TrialsRoot "$PWD\trials"
-```
-
-Scenario 1 uses `runtime/scripts/run-scenario1.ps1`. Raw Harbor trials are stored separately from the curated evidence included in the release.
+[Zenodo v0.2.1](https://doi.org/10.5281/zenodo.22897087) · [All versions](https://doi.org/10.5281/zenodo.22895190)
