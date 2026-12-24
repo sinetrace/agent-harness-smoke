@@ -1,13 +1,15 @@
-# Focused tasks
+# Batchline tasks
 
-The `tasks/` directory contains six versioned agent-agnostic Harbor task packages for the Batchline fixture repository:
+The seven Harbor packages cover six focused tasks and [one scenario](#scenario-task). [Propose a task or environment variant](../docs/evaluation/task_design.md#propose-a-task) if you see a gap.
 
-- `batchline-submitted-by/` — B1 coordinated multi-file modification;
-- `batchline-selective-retry-policies/` — R1 selective repeated edit;
-- `batchline-remove-legacy-remote-provider/` — R2 large contiguous deletion;
-- `batchline-quarantine-rate-limit-events/` — R3 large line-oriented inspection/filtering;
-- `batchline-extract-legacy-remote-provider/` — R4 large contiguous move/module split;
-- `batchline-shared-event-sequence-regression/` — V1 same-process behavioral verification with a constrained regression artifact.
+## Focused tasks
+
+- [batchline-submitted-by](batchline-submitted-by/instruction.md) — B1 coordinated multi-file modification;
+- [batchline-selective-retry-policies](batchline-selective-retry-policies/instruction.md) — R1 selective repeated edit;
+- [batchline-remove-legacy-remote-provider](batchline-remove-legacy-remote-provider/instruction.md) — R2 large contiguous deletion;
+- [batchline-quarantine-rate-limit-events](batchline-quarantine-rate-limit-events/instruction.md) — R3 large line-oriented inspection/filtering;
+- [batchline-extract-legacy-remote-provider](batchline-extract-legacy-remote-provider/instruction.md) — R4 large contiguous move/module split;
+- [batchline-shared-event-sequence-regression](batchline-shared-event-sequence-regression/instruction.md) — V1 same-process behavioral verification with a constrained regression artifact.
 
 Each focused task contains:
 
@@ -25,4 +27,4 @@ The active focused-suite membership is defined in `../suites/batchline-focused/s
 
 ## Scenario task
 
-`batchline-worker-draining-event-extraction/` is the Scenario 1 task at `0.2.0`. It is not a seventh focused task and is not included in the focused `accepted-18` matrix. The task package includes `AUTHORING.md`, `AUTHOR_VALIDATION.md`, and `EVALUATION_GUIDE.md` so its design boundary, verifier controls, and run-analysis procedure remain inspectable alongside the task.
+[Worker event extraction](batchline-worker-draining-event-extraction/instruction.md) is the Scenario 1 task at `0.2.0`. It is not a seventh focused task and is not included in the focused `accepted-18` matrix. The task package includes `AUTHORING.md`, `AUTHOR_VALIDATION.md`, and `EVALUATION_GUIDE.md` so its design boundary, verifier controls, and run-analysis procedure remain inspectable alongside the task.

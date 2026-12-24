@@ -11,7 +11,7 @@ Anyone can contribute through a fork. You can start with the published traces in
 | Documentation | Reproduce a confusing instruction. Propose a precise correction and tell us what you verified. |
 | Trace analysis | Follow the [worked example](docs/contributing/first-observation.md). Bring one new, checkable observation about a public run. |
 | Verifier or test | Identify a valid solution that is rejected or an incorrect one that passes. Include a small reproducible example and the requirement it tests. |
-| Task design | Describe the interaction challenge and a plausible wrong result before building the fixture. |
+| Task design | [Propose a focused task, a variant or a scenario](docs/evaluation/task_design.md#propose-a-task) before building the fixture. |
 | Harness integration | Check the [supported integration paths](docs/reproducibility/adding_harnesses.md). Explain what the harness exposes and which configuration produced the trace. |
 | Additional runs | Check the [recorded results](RESULTS.md) first. Discuss what the new configuration or repeat would establish before spending inference credits. |
 
@@ -27,7 +27,7 @@ The harness source can remain private. The same evidence requirements apply to a
 
 If the trajectory stays private, you can still share permitted outcomes or sanitized telemetry as a black-box report. For example, elapsed time and token counts describe the cost of a run. They cannot show how the agent edited a file. Keep these reports separate from public run contributions. Never upload private logs. Read the [evidence and privacy rules](docs/reproducibility/evidence_and_privacy.md) first.
 
-The submission format is still being developed. Please discuss the configuration and proposed evidence before uploading files.
+Trying a different model on an existing harness? [Preview one task](docs/reproducibility/README.md#try-another-model). The public submission format is still in development. Describe the task, model, harness and available evidence in an issue before uploading files. Keep raw reports and traces local.
 
 ## What belongs in a task?
 
@@ -35,14 +35,9 @@ If the agent already knew the desired change, what would still be challenging ab
 
 For example, editing three named policy entries among twenty similar tables exercises localization and selective editing. Asking the agent to invent an optimal retry algorithm introduces a different research question.
 
-For a new task, explain the following.
+A short [task proposal](docs/evaluation/task_design.md#propose-a-task) is enough to start. A Node.js version of an existing task can be useful when it tests a specific question about the environment. Link the closest [existing task](tasks/README.md) and explain what stays fixed and what changes.
 
-1. What must change, and what must stay the same?
-2. Which interaction is being studied? How could two legitimate approaches differ?
-3. Which incorrect solution should fail? How will the verifier accept different correct solutions?
-4. What does this add to the [existing tasks](tasks/README.md)?
-
-See the [design rules](docs/evaluation/task_design.md) and [R1 validation controls](tasks/batchline-selective-retry-policies/AUTHOR_VALIDATION.md). Task authors should inspect representative executions closely enough to establish the intended challenge. A routine run of an established task can start with the verifier result and a short report.
+For a complete task, include verifier controls and inspect representative runs to confirm the intended challenge. See the [R1 validation controls](tasks/batchline-selective-retry-policies/AUTHOR_VALIDATION.md). Trying an established task usually starts with a verifier result and a short report.
 
 ## Prepare a pull request
 

@@ -25,6 +25,8 @@ The two accepted workspaces are similar in scope but not identical in physical f
 
 ### Attempt 1
 
+[Inspect the trajectory](../../evidence/public/scenario1/opencode/attempt-1/trajectory.json)
+
 Trajectory: `evidence/public/scenario1/opencode/attempt-1/trajectory.json`.
 
 Steps 2-14 are primarily orientation and integration planning. The run uses native reads for source and test files, but shell inspection for some small JSON examples. The 847-line aggregate schema is read through the native read operation, so this run does not provide evidence of capped/continuation traversal for that file. At step 13 the agent performs a small isolated `jsonschema`/`referencing` experiment before implementation, confirming that a registry can resolve a sibling worker schema.
@@ -40,6 +42,8 @@ The full repository `make check` succeeds at step 42, followed by final status/d
 Context-stewardship observations from this attempt are mixed but informative. The early cross-schema spike reduces uncertainty before the integration edit. Later, the run externalizes a long temporary probe into a file to improve line-level diagnosis, which is a useful localization technique. At the same time, the mistaken assertion creates several additional calls after substantial correctness evidence was already available. Both behaviors should be retained in the analysis rather than collapsed into a generic error count.
 
 ### Attempt 2
+
+[Inspect the trajectory](../../evidence/public/scenario1/opencode/attempt-2/trajectory.json)
 
 Trajectory: `evidence/public/scenario1/opencode/attempt-2/trajectory.json`.
 
@@ -81,6 +85,8 @@ The Mini-SWE cell contains one accepted run and one valid failing run. Both exec
 
 ### Attempt 1
 
+[Inspect the trajectory](../../evidence/public/scenario1/mini-swe-agent/attempt-1/trajectory.json)
+
 Trajectory: `evidence/public/scenario1/mini-swe-agent/attempt-1/trajectory.json`.
 
 The run spends calls 1-19 primarily on orientation. Because Mini-SWE executes through a fresh-shell Bash interface, it repeatedly establishes `/app` explicitly and often concatenates several logical files into one observation. The harness formats shell output above 10,000 characters as a 5,000-character head plus 5,000-character tail; this occurs twice during this run. These are interface conditions rather than errors, but they make artifact boundaries and omitted middle content part of the model's context-management burden.
@@ -94,6 +100,8 @@ By steps 43-44, the repository's own 55 tests, example validation, and `make che
 The timeout is therefore coded as a valid run outcome, not an infrastructure invalidation. The retained sanitized receipt records `AgentTimeoutError: Agent execution timed out after 600.0 seconds`; provider calls and shell actions continued normally before termination, and the verifier subsequently found the remaining G1 defect.
 
 ### Attempt 2
+
+[Inspect the trajectory](../../evidence/public/scenario1/mini-swe-agent/attempt-2/trajectory.json)
 
 Trajectory: `evidence/public/scenario1/mini-swe-agent/attempt-2/trajectory.json`.
 

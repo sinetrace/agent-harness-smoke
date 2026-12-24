@@ -1,5 +1,7 @@
 # Documentation
 
+Start with the [worked trace comparison](contributing/first-observation.md), the [research overview](../research/README.md) or the [contribution guide](../CONTRIBUTING.md).
+
 ## Evaluation
 
 - [`evaluation/methodology.md`](evaluation/methodology.md) — verifier, observer, telemetry, and trajectory evidence model.
