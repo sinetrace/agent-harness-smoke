@@ -2,6 +2,10 @@
 
 This index summarizes the reference executions included with the release. Machine-readable tables are under `results/`, execution artifacts are under `evidence/`, and interpretation is kept separately under `research/`.
 
+## Reading these release counts
+
+The archive contains 24 executions. Twelve focused runs and four Scenario 1 runs have published trajectories. The other eight show the outcomes and telemetry available from a private evaluation. The counts describe the archive. Studies of tool use require inspectable public trajectories. Select runs for each study using the [evidence rules](docs/reproducibility/evidence_and_privacy.md).
+
 ## Focused suite
 
 The focused checkpoint carried by v0.2.1 contains 18 recorded runs: six tasks across OpenCode 1.18.30, Mini-SWE-Agent 2.4.6, and `custom-harness` snapshot-1. All 18 received `reward = 1.0` under their recorded task versions.

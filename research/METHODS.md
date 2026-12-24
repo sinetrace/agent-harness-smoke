@@ -35,6 +35,8 @@ Two repetitions per Scenario 1 harness are treated as repeated case observations
 
 Additional repetitions would be justified if the research objective shifts toward outcome distributions or reliability estimation. For the current route-oriented study, evidence across distinct calibrated task pressures can be more informative than repeatedly estimating success probability on one scenario.
 
-## Custom-harness boundary
+## Study selection
 
-The custom harness participates as a black-box execution configuration in the published result surface. Its evidence includes correctness, verifier groups, timing, token/call telemetry, and workspace statistics. Its implementation and raw trajectories remain private, so no public route-level claim is based on those private artifacts.
+For studies of harness primitives and tool choice, start with runs that have an inspectable public trajectory, a run record and matching verifier evidence. Apply the study’s own criteria and disclose exclusions, repeat handling, task and verifier revisions, and the rationale for combining or separating harness versions. Retain older evidence when newer versions appear. [Evidence and privacy](../docs/reproducibility/evidence_and_privacy.md) describes the contribution boundary.
+
+The eight custom-harness records in v0.2.1 show what the suite can report from a private evaluation. The outcomes, timing, token and call counts, and workspace statistics describe those executions. Without public trajectories, readers cannot verify the sequence of operations, so we draw no conclusions about that harness’s tool choices.

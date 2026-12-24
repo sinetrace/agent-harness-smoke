@@ -15,6 +15,10 @@ For example, one task asks for three retry settings to change among twenty simil
 | Evaluate my own harness | [Add a harness](docs/reproducibility/adding_harnesses.md) and preview the tasks below. You can keep the results private. |
 | Contribute | [Choose a contribution and check its scope](CONTRIBUTING.md) |
 
+### Private evaluation or public contribution?
+
+You can evaluate a private harness and share permitted outcomes or sanitized telemetry while keeping the trajectory private. To contribute a run for studying tool use, include a public trajectory readers can follow, a run record and the verifier result. The same rules apply to open-source and proprietary harnesses. [See the evidence rules](docs/reproducibility/evidence_and_privacy.md).
+
 ## Preview one execution
 
 From the repository root, use PowerShell and Python 3.11 or later. This command prints one planned execution. It creates output directories and makes no model calls.
@@ -56,7 +60,7 @@ The [full focused suite](suites/batchline-focused/suite.toml) schedules 12 execu
 
 ## Reading the evidence
 
-The v0.2.1 study includes 18 focused executions and six Scenario 1 executions. Public traces cover OpenCode 1.18.30 and Mini-SWE-Agent 2.4.6. The custom harness has recorded outcomes but no public raw traces.
+The v0.2.1 study includes 18 focused executions and six Scenario 1 executions. Public traces cover OpenCode 1.18.30 and Mini-SWE-Agent 2.4.6. The eight custom-harness runs illustrate reporting outcomes and telemetry with private traces. The other 16 have public trajectories available for tool-use analysis. Each study chooses which runs to include.
 
 A pass establishes that the checked requirements were met. To identify a tool choice, inspect the call and its result. An unused tool may still have been available. The sample supports observations about individual runs. Estimating reliability requires a study designed for repeated measurements.
 

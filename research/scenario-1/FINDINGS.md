@@ -114,7 +114,7 @@ Shell composition creates additional interaction hazards worth recording. Concat
 The cell therefore provides evidence of an unstable completion boundary for Mini-SWE-Agent 2.4.6 on this scenario under the declared 600-second budget: one of two runs completes and passes, while the other reaches the budget after 47 model calls with one lifecycle invariant still unsatisfied. With two samples this should not be generalized into a harness-wide failure rate or ranking.
 
 
-## Custom harness: two-run cell
+## Private evaluation and telemetry for the two custom-harness runs
 
 The custom harness recorded two Scenario 1 runs with the same GLM-5.3-Flash model at explicit `reasoning_effort=max`. Attempt 1 used 25 inference calls, 92,051 uncached input tokens, 12,697 non-reasoning output tokens, 20,324 reasoning tokens, and 304.5 seconds of agent execution; Attempt 2 used 32 calls, 100,287 uncached input tokens, 16,567 non-reasoning output tokens, 19,495 reasoning tokens, and 340.1 seconds. Both changed 14 workspace paths. These measurements describe the recorded executions; the harness exposes a different interaction interface and its raw trajectory is not published.
 
@@ -122,12 +122,12 @@ Custom Attempt 1 was rejected by the collection-time verifier because the aggreg
 
 This correction is evaluator history, not an additional agent attempt. It also differs from Mini-SWE Attempt 1, whose current workspace still violates the explicit lifecycle invariant checked by G1.
 
-Because the custom trajectory is private, current public findings do not attribute specific route mechanisms to that harness. Its outcome and telemetry remain useful as black-box execution evidence.
+These runs illustrate what a developer can share from a private evaluation. For example, both workspaces changed 14 paths. That count alone cannot tell us which editing tools the agent used.
 
 ## Current scope of interpretation
 
-Scenario 1 now contains three two-run harness cells under one fixed software target and model family. Under the current verifier, OpenCode and the custom harness each have two passing recorded workspaces; Mini-SWE has one pass and one valid failing timeout run with an unchanged G1 lifecycle defect. These counts describe the retained observations.
+Under verifier r3, both OpenCode runs and both custom-harness runs passed. Mini-SWE recorded one pass and one timeout with a G1 lifecycle defect. The four OpenCode and Mini-SWE runs have public trajectories for inspecting tool use.
 
 The evidence is intended for mechanism-level study: inspection and transformation primitives, route choice, requirement retention, recovery causes, context stewardship, verification behavior, affordance uptake, and completion boundaries. Two runs per harness can demonstrate recurrence or variation in observed routes but do not estimate stable success probabilities.
 
-OpenCode and Mini-SWE route claims are supported by retained public trajectories. Custom-harness conclusions remain at the black-box outcome and telemetry level in the current evidence package.
+The [evidence rules](../../docs/reproducibility/evidence_and_privacy.md) apply to all harnesses. A result summary cannot establish which operations an agent used.
