@@ -1,6 +1,12 @@
 # Research
 
-This directory contains the study built with Agent Harness Smoke. The task packages, runtime, recorded results, and execution evidence remain shared with the reusable software rather than being duplicated here.
+**What can two passing runs hide?** In Scenario 1, OpenCode corrected a faulty temporary check in one attempt. In the other, it fixed an implementation error. The same final score hides two different kinds of recovery. These observations describe two runs of one configuration.
+
+- [Read the comparison](scenario-1/FINDINGS.md#within-cell-observations) or inspect [attempt 1](../evidence/public/scenario1/opencode/attempt-1/trajectory.json) and [attempt 2](../evidence/public/scenario1/opencode/attempt-2/trajectory.json).
+- For a smaller example, [compare the R1 edits](../docs/contributing/first-observation.md). Both agents passed using different operations.
+- See the [recorded outcomes](../RESULTS.md) for tables and evidence, or [contribute an observation](../CONTRIBUTING.md).
+
+## Study design
 
 - [`STUDY_OBJECTIVE.md`](STUDY_OBJECTIVE.md) defines the research scope and questions.
 - [`METHODS.md`](METHODS.md) describes the study design, evidence layers, route-coding procedure, and sampling interpretation.

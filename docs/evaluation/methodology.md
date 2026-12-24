@@ -19,7 +19,7 @@ A focused task is intended to create a distinct workspace interaction requiremen
 
 > If the model already knew exactly what final change was required, what would the harness still have to do differently from the other tasks?
 
-The Batchline suite therefore covers coordinated propagation, selective repeated editing, substantial deletion, large line-oriented inspection, and substantial move/module splitting.
+The Batchline suite therefore covers coordinated propagation, selective repeated editing, substantial deletion, large line-oriented inspection, substantial move/module splitting and same-process behavioral verification.
 
 ## Controlled execution
 

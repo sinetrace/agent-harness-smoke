@@ -31,6 +31,34 @@ Selected tasks or profiles can be run with `-TaskId` and `-ProfileId`.
 
 The recorded focused checkpoint is stored under `results/batchline-focused/accepted-18/`. Public OpenCode and Mini-SWE run evidence is stored under `evidence/public/`.
 
+### Try another model
+
+Use the existing OpenCode profile if the harness stays the same. From the repository root, create a temporary copy of the focused suite. Edit only the OpenCode model in that copy. The example keeps the reference model until you replace it.
+
+```powershell
+$work = New-Item -ItemType Directory -Path (Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N')))
+$localSuite = Join-Path $work.FullName 'suite.toml'
+Copy-Item -LiteralPath .\suites\batchline-focused\suite.toml -Destination $localSuite
+$localSuite
+```
+
+Open the printed file in your editor. In the `[[profiles]]` block with `id = "opencode-1.18.30"`, replace the `model` value with an identifier supported by your configured provider. Keep credentials out of the file. The bundled Fireworks prefixes differ between OpenCode (`fireworks-ai/`) and Mini-SWE-Agent (`fireworks_ai/`).
+
+```powershell
+$selection = @{
+    SuitePath = $localSuite
+    ProfileId = 'opencode-1.18.30'
+    TaskId = 'agent-harness-smoke/batchline-selective-retry-policies'
+    OutputRoot = Join-Path $work.FullName 'reports'
+    TrialsRoot = Join-Path $work.FullName 'trials'
+}
+.\runtime\scripts\run-focused-suite.ps1 @selection -PlanOnly
+```
+
+Expect one R1 attempt. Check the full model ID in the copied file if the preview truncates it. A preview cannot verify provider support, credentials or pricing. Only after checking these and building the runtime, remove `-PlanOnly` to start a potentially billable trial. Use a fresh output directory for each independent run.
+
+Open `reports/results.md` under the temporary directory for the summary. Individual `report.json` files are under `reports/runs/`. Keep the trial and reports private while you [check the evidence](evidence_and_privacy.md#check-a-candidate-locally). Save anything you need before the temporary directory is cleared.
+
 ## Scenario 1
 
 Scenario 1 uses `suites/batchline-scenario1/suite.toml` and the convenience runner:

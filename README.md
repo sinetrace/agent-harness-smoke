@@ -11,9 +11,10 @@ For example, one task asks for three retry settings to change among twenty simil
 | I want to… | Start with |
 | --- | --- |
 | Inspect an existing run | [Walk through a pair of public traces](docs/contributing/first-observation.md). A browser is enough. |
-| Read the findings | [Recorded outcomes](RESULTS.md) and [Scenario 1 analysis](research/scenario-1/FINDINGS.md) |
+| Understand the study | [Research overview](research/README.md), [recorded outcomes](RESULTS.md) and [Scenario 1 analysis](research/scenario-1/FINDINGS.md) |
 | Evaluate my own harness | [Add a harness](docs/reproducibility/adding_harnesses.md) and preview the tasks below. You can keep the results private. |
-| Contribute | [Choose a contribution and check its scope](CONTRIBUTING.md) |
+| Try another model | [Preview one task with an existing harness](docs/reproducibility/README.md#try-another-model). |
+| Contribute | [Browse open issues](https://github.com/sinetrace/agent-harness-smoke/issues) or [choose a contribution](CONTRIBUTING.md). |
 
 ### Private evaluation or public contribution?
 

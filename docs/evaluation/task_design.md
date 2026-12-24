@@ -2,6 +2,37 @@
 
 The focused suite targets workspace-interaction primitives rather than semantic or algorithmic difficulty. Each task is deterministic, self-contained, and designed to be understandable without network access beyond the harness/model integration.
 
+## Propose a task
+
+Start with a short issue. Link the closest [existing task](../../tasks/README.md). A proposal can be reviewed before you build a fixture or spend inference credits.
+
+| Kind | What the proposal should explain |
+| --- | --- |
+| Focused task | Which interaction is missing or hard to isolate in existing tasks? |
+| Variant of an existing task | Which interaction stays the same? Which environment, representation or constraint changes, and why might it matter? |
+| Scenario | Which interactions must work together? What could fail at their boundary even if each part works alone? |
+
+If only the model, provider or harness changes, [propose a run](../../CONTRIBUTING.md#sharing-a-run) using the existing task.
+
+Answer these questions in a few sentences.
+
+1. What should change in the workspace, and what must remain intact?
+2. Which tool choices or recovery steps would be interesting to observe? Give two plausible ways to complete the task where possible.
+3. What would the verifier check? Give one plausible incorrect result it should reject.
+4. What comparison would this add? Name the closest task and any differences that could complicate interpretation.
+
+### Example variant
+
+V1 checks that successive events share a sequence within one process. A Node.js variant could ask whether an agent checks several event families in one Node process or relies on separate commands that reset module state. Keep the sequence requirement and failure case fixed. Accept any valid implementation that satisfies the contract, and test a broken implementation with one counter per family.
+
+Record the runtime, fixture and test framework differences. Give a distinct fixture its own task ID and version. Link it to V1 and report the two environments separately unless a study justifies pooling them. A language change alone does not isolate the effect of a harness.
+
+### From proposal to task package
+
+After the scope is agreed, include the instruction, starting workspace, task metadata, verifier, reference solution and authoring notes. Record an untouched-state failure, a reference pass, a targeted invalid case and an alternative valid solution where applicable. See [R1 controls](../../tasks/batchline-selective-retry-policies/AUTHOR_VALIDATION.md) and [Scenario 1 controls](../../tasks/batchline-worker-draining-event-extraction/AUTHOR_VALIDATION.md).
+
+Before adding the task to an active suite, review representative runs with the maintainer. Show which interaction the task actually exposed, whether unintended shortcuts bypassed it and how the verifier handled different routes. Coordinate any inference costs first. Follow the [evidence and privacy rules](../reproducibility/evidence_and_privacy.md) for shared runs.
+
 ## Task families
 
 | Family | Task | Interaction target |
