@@ -53,7 +53,9 @@ def load_suite(path: Path) -> dict[str, Any]:
         raise ValueError("Profile ids must be unique")
     for profile in profiles:
         _validate_profile(profile)
-    repeats = int(data.get("repeats", 1))
+    repeats = data.get("repeats", 1)
+    if type(repeats) is not int:
+        raise ValueError("repeats must be an integer")
     if repeats < 1:
         raise ValueError("repeats must be >= 1")
     data["repeats"] = repeats
