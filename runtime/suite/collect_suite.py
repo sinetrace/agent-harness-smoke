@@ -29,6 +29,8 @@ def load_reports(root: Path) -> list[dict[str, Any]]:
             data = json.loads(path.read_text(encoding="utf-8"))
         except Exception:
             continue
+        if not isinstance(data, dict):
+            continue
         if data.get("schema_version") != "0.3" or data.get("suite") != "coding-harness-smoke":
             continue
         data["_report_path"] = str(path)
