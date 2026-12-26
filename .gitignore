@@ -8,6 +8,10 @@ trials/
 jobs/
 smoke-report/
 
+# Timestamped output from the focused and general suite runners
+/results/batchline-focused/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]/
+/results/batchline-scenarios/*/[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9]/
+
 # Local caches
 .cache/
 cache/
